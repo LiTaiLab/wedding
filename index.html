@@ -3665,57 +3665,6 @@
 
 
 
-    /* 手機相簿最終排版：照片、章節文字、頁碼、左右滑動提示依序排列 */
-    @media (max-width: 600px) {
-      #pureImageModal.album-gallery-open .modal-viewport {
-        inset: 86px 0 180px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        overflow: hidden !important;
-      }
-
-      #pureImageModal.album-gallery-open #modalTargetImg {
-        display: block !important;
-        width: auto !important;
-        height: auto !important;
-        max-width: 94vw !important;
-        max-height: calc(100dvh - 300px) !important;
-        max-height: calc(100vh - 300px) !important;
-        object-fit: contain !important;
-      }
-
-      #pureImageModal.album-gallery-open .album-modal-caption {
-        left: 12px !important;
-        right: 12px !important;
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 132px) !important;
-        display: flex !important;
-        justify-content: center !important;
-        min-height: 22px !important;
-        padding: 2px 4px !important;
-        background: none !important;
-        white-space: nowrap !important;
-      }
-
-      #pureImageModal.album-gallery-open .album-modal-counter {
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 104px) !important;
-        display: block !important;
-        line-height: 1.2 !important;
-      }
-
-      #pureImageModal.album-gallery-open .album-modal-swipe-hint {
-        display: block !important;
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 58px) !important;
-        font-size: 10px !important;
-        letter-spacing: 1.5px !important;
-        color: rgba(248, 240, 223, .78) !important;
-      }
-
-      #pureImageModal.album-gallery-open .album-modal-arrow {
-        display: none !important;
-      }
-    }
-
 </style>
 
 <style id="v31-secret-heart-entry">
@@ -7865,5 +7814,68 @@
         font-size: 9px !important;
       }
     }
+
+
+
+/* FINAL MOBILE ALBUM LAYOUT — placed after all legacy overrides */
+@media (max-width: 600px) {
+  #pureImageModal.album-gallery-open .modal-viewport {
+    inset: 86px 0 190px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+
+  #pureImageModal.album-gallery-open #modalTargetImg {
+    width: auto !important;
+    height: auto !important;
+    max-width: 94vw !important;
+    max-height: calc(100dvh - 300px) !important;
+    max-height: calc(100vh - 300px) !important;
+    object-fit: contain !important;
+  }
+
+  #pureImageModal.album-gallery-open .album-modal-caption {
+    position: absolute !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 150px) !important;
+    display: flex !important;
+    justify-content: center !important;
+    min-height: 22px !important;
+    padding: 2px 4px !important;
+    background: none !important;
+    white-space: nowrap !important;
+    z-index: 2147483648 !important;
+  }
+
+  #pureImageModal.album-gallery-open .album-modal-counter {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 120px) !important;
+    display: block !important;
+    transform: translateX(-50%) !important;
+    z-index: 2147483648 !important;
+    line-height: 1.2 !important;
+  }
+
+  #pureImageModal.album-gallery-open .album-modal-swipe-hint {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 66px) !important;
+    z-index: 2147483648 !important;
+    font-size: 10px !important;
+    letter-spacing: 1.5px !important;
+    color: rgba(248, 240, 223, .82) !important;
+    text-align: center !important;
+  }
+
+  #pureImageModal.album-gallery-open .album-modal-arrow {
+    display: none !important;
+  }
+}
 
 </style>
