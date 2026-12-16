@@ -7758,4 +7758,25 @@
       clip-path: inset(0 round 12px);
     }
 
+
+    /* 手機版資訊位置：章節與頁碼放入藍色區域，提示放入綠色區域 */
+    @media (max-width: 600px) {
+      #pureImageModal.album-gallery-open .album-modal-caption {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 260px) !important;
+        min-height: 22px !important;
+        padding: 2px 2px !important;
+      }
+      #pureImageModal.album-gallery-open .album-modal-counter {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 242px) !important;
+        line-height: 1.2 !important;
+        letter-spacing: 1.6px !important;
+      }
+      #pureImageModal.album-gallery-open .album-modal-swipe-hint {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 177px) !important;
+        line-height: 1.2 !important;
+        letter-spacing: 1.1px !important;
+        font-size: 9px !important;
+      }
+    }
+
 </style>
