@@ -7724,4 +7724,26 @@
       }
     }
 
+
+    /* 手機放大檢視：章節文案、頁碼、滑動提示收成緊湊的資訊組 */
+    @media (max-width: 600px) {
+      #pureImageModal.album-gallery-open .album-modal-caption {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 116px) !important;
+        padding-top: 2px !important;
+        padding-bottom: 2px !important;
+        min-height: 22px !important;
+      }
+      #pureImageModal.album-gallery-open .album-modal-counter {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 86px) !important;
+        line-height: 1.2 !important;
+        letter-spacing: 1.6px !important;
+      }
+      #pureImageModal.album-gallery-open .album-modal-swipe-hint {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 58px) !important;
+        line-height: 1.2 !important;
+        letter-spacing: 1.1px !important;
+        font-size: 9px !important;
+      }
+    }
+
 </style>
