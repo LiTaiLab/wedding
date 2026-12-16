@@ -810,6 +810,7 @@
     /* 放大照片：以手機實際可視視窗定位，與外層頁面捲動位置無關 */
     #pureImageModal.album-gallery-open {
       position: fixed !important;
+      display: block !important;
       inset: 0 !important;
       width: 100vw !important;
       height: 100vh !important;
@@ -832,7 +833,7 @@
     }
     .album-modal-caption {
       display: none;
-      position: fixed !important;
+      position: absolute !important;
       z-index: 2147483648 !important;
       left: 12px !important;
       right: 12px !important;
@@ -852,7 +853,7 @@
     }
     #pureImageModal.album-gallery-open .album-modal-caption { display: flex !important; }
     #pureImageModal.album-gallery-open .album-modal-counter {
-      position: fixed !important;
+      position: absolute !important;
       left: 50% !important;
       bottom: calc(env(safe-area-inset-bottom, 0px) + 54px) !important;
       transform: translateX(-50%) !important;
@@ -5339,6 +5340,13 @@
 
     function openAlbumImage(index, event) {
       if (event) { event.preventDefault(); event.stopPropagation(); }
+
+      // 將放大視窗移出 body，避免頁面或祖先元素的 transform 影響 fixed 定位。
+      // 放到 documentElement 後，照片、文案與頁碼都以真正的瀏覽器視窗為基準。
+      if (modal && modal.parentElement !== document.documentElement) {
+        document.documentElement.appendChild(modal);
+      }
+
       currentAlbumImageIndex = Math.max(0, Math.min(albumPhotoImages.length - 1, index));
       savedScrollY = window.scrollY || window.pageYOffset;
       targetImg.src = albumPhotoImages[currentAlbumImageIndex];
