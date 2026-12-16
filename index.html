@@ -4451,7 +4451,7 @@
 
     // 請將此處替換成 Google Apps Script 部署後的正式 Web App /exec 網址。
     // 例如：https://script.google.com/macros/s/AKfy.../exec
-    const TRACKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZg9eQanlGm0cx7ONR3e2l3m1i-HP7MHmXAJiIko_hUST8UdvhHatlgZrDqBpi-22Miw/exec';
+    const TRACKING_ENDPOINT = '請替換成你的_Google_Apps_Script_Web_App_EXEC網址';
     let envelopeOpenTracked = false;
 
     /**
@@ -7519,4 +7519,112 @@
     transform: none !important;
   }
 }
+
+
+/* ==========================================================
+   FINAL VISUAL POLISH · 健泰 & 雅雲
+   僅統一色彩、陰影、邊框與視覺層次；不修改互動及追蹤邏輯
+   ========================================================== */
+:root {
+  --gold-light: #fbf8f1;
+  --gold-main: #b99558;
+  --gold-dark: #876b42;
+  --gold-border: rgba(185, 149, 88, .28);
+  --bg-dark: #f5f1e9;
+  --card-bg: rgba(255, 254, 250, .985);
+  --paper-bg: #fffdf8;
+  --text-cream: #39332c;
+  --text-muted: #8b7b67;
+}
+
+body {
+  background-color: #f5f1e9 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(197,160,89,.13) 0%, transparent 54%),
+    radial-gradient(ellipse at 92% 88%, rgba(179,139,63,.065) 0%, transparent 42%),
+    linear-gradient(180deg, #f8f5ef 0%, #f2eee6 100%) !important;
+}
+
+.invitation-card {
+  background: rgba(255,254,250,.985) !important;
+  border: 1px solid rgba(185,149,88,.32) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 22px 48px rgba(91,70,39,.095),
+    0 4px 14px rgba(91,70,39,.045),
+    inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+
+
+.script-title {
+  color: #a98750 !important;
+  letter-spacing: .25px;
+  text-shadow: none !important;
+}
+
+.names-heading {
+  color: #40382f !important;
+  letter-spacing: 3.2px !important;
+}
+
+.names-heading .name-item {
+  color: #896b3e !important;
+}
+
+.corner {
+  color: #b99558 !important;
+  opacity: .48 !important;
+  font-size: 12px !important;
+}
+
+.photo-box {
+  border-radius: 4px !important;
+  border-color: rgba(185,149,88,.28) !important;
+  box-shadow: none !important;
+}
+
+.book-base {
+  background: #f0ece4 !important;
+  box-shadow:
+    0 16px 32px rgba(65,52,35,.12),
+    inset 0 0 0 1px rgba(185,149,88,.28),
+    0 4px 0 #e5dfd4,
+    0 7px 0 #d9d2c6 !important;
+}
+
+/* 酒紅信封保留作為婚禮主視覺的深色焦點，降低陰影厚重感 */
+.envelope-stage {
+  filter:
+    drop-shadow(0 24px 28px rgba(65,30,25,.21))
+    drop-shadow(0 7px 13px rgba(0,0,0,.09)) !important;
+}
+
+.envelope-stage:hover:not(.open) {
+  filter:
+    drop-shadow(0 29px 32px rgba(65,30,25,.24))
+    drop-shadow(0 8px 14px rgba(0,0,0,.10)) !important;
+}
+
+.env-front-pocket {
+  background: linear-gradient(145deg, #78313a 0%, #682832 48%, #55212a 100%) !important;
+  border-color: rgba(89,35,42,.9) !important;
+}
+
+.env-flap {
+  background: linear-gradient(180deg, #843943 0%, #71313a 60%, #5e2730 100%) !important;
+  border-top-color: rgba(224,195,151,.34) !important;
+}
+
+/* 尊重減少動態效果的系統偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .invitation-card,
+  .envelope-stage,
+  .book-base,
+  .cinema-secret-spread {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 </style>
