@@ -827,8 +827,7 @@
     }
     #pureImageModal.album-gallery-open #modalTargetImg {
       max-width: 92vw !important;
-      max-height: calc(100vh - 190px) !important;
-      max-height: calc(100dvh - 190px) !important;
+      max-height: 88vh !important;
       object-fit: contain !important;
     }
     .album-modal-caption {
@@ -894,8 +893,7 @@
         inset: 38px 0 205px !important;
       }
       #pureImageModal.album-gallery-open #modalTargetImg {
-        max-height: calc(100vh - 174px) !important;
-        max-height: calc(100dvh - 174px) !important;
+        max-height: 88vh !important;
       }
       .album-modal-caption {
         left: 8px !important;
@@ -4562,7 +4560,7 @@
 
     // 請將此處替換成 Google Apps Script 部署後的正式 Web App /exec 網址。
     // 例如：https://script.google.com/macros/s/AKfy.../exec
-    const TRACKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZg9eQanlGm0cx7ONR3e2l3m1i-HP7MHmXAJiIko_hUST8UdvhHatlgZrDqBpi-22Miw/exec';
+    const TRACKING_ENDPOINT = const TRACKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZg9eQanlGm0cx7ONR3e2l3m1i-HP7MHmXAJiIko_hUST8UdvhHatlgZrDqBpi-22Miw/exec';
     let envelopeOpenTracked = false;
 
     /**
@@ -7668,9 +7666,8 @@
     }
     #pureImageModal.album-gallery-open #modalTargetImg {
       max-width: 92vw !important;
-      max-height: 72vh !important;
-      max-height: 72dvh !important;
-      object-fit: contain !important;
+        max-height: 88vh !important;
+        object-fit: contain !important;
     }
     #pureImageModal.album-gallery-open .album-modal-caption {
       bottom: calc(env(safe-area-inset-bottom, 0px) + 174px) !important;
@@ -7698,8 +7695,7 @@
         inset: 86px 0 238px !important;
       }
       #pureImageModal.album-gallery-open #modalTargetImg {
-        max-height: 72vh !important;
-        max-height: 72dvh !important;
+        max-height: 88vh !important;
         max-width: 92vw !important;
       }
       #pureImageModal.album-gallery-open .album-modal-caption {
