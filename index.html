@@ -805,6 +805,62 @@
         letter-spacing: 2px; display: none; pointer-events: none;
     }
     #pureImageModal.album-gallery-open .album-modal-counter { display: block; }
+
+    /* 相簿放大檢視：照片下方同步顯示該頁章節文案 */
+    .album-modal-caption {
+      display: none;
+      position: absolute;
+      z-index: 2147483648;
+      left: 20px;
+      right: 20px;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      padding: 15px 18px 13px;
+      text-align: center;
+      color: #f8f0df;
+      background: linear-gradient(180deg, rgba(30,27,23,.72), rgba(20,18,16,.88));
+      border: 1px solid rgba(205,174,119,.34);
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+    #pureImageModal.album-gallery-open .album-modal-caption { display: block; }
+    #pureImageModal.album-gallery-open .modal-viewport { inset: 0 0 126px; }
+    #pureImageModal.album-gallery-open .album-modal-counter {
+      bottom: calc(max(24px, env(safe-area-inset-bottom)) + 103px);
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: rgba(248,240,223,.72);
+    }
+    .album-modal-caption-kicker {
+      font: 9px/1.4 'Cinzel', Georgia, serif;
+      letter-spacing: 3px;
+      color: #c7a66d;
+      margin-bottom: 5px;
+    }
+    .album-modal-caption-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 18px;
+      line-height: 1.5;
+      letter-spacing: 4px;
+      font-weight: 600;
+      color: #f4e8d2;
+      margin-bottom: 3px;
+    }
+    .album-modal-caption-text {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 12px;
+      line-height: 1.7;
+      letter-spacing: 1.2px;
+      color: rgba(248,240,223,.84);
+    }
+    @media (max-width: 600px) {
+      #pureImageModal.album-gallery-open .modal-viewport { inset: 0 0 118px; }
+      .album-modal-caption { left: 14px; right: 14px; padding: 12px 12px 10px; }
+      .album-modal-caption-title { font-size: 17px; }
+      .album-modal-caption-text { font-size: 11px; }
+    }
     @media (max-width: 600px) {
         .album-modal-arrow { width: 34px; height: 48px; font-size: 32px; }
         .album-modal-prev { left: 8px; } .album-modal-next { right: 8px; }
@@ -3837,6 +3893,11 @@
     <div class="modal-viewport" id="modalViewport">
       <img id="modalTargetImg" src="" alt="放大圖片">
     </div>
+    <div class="album-modal-caption" id="albumModalCaption" aria-live="polite">
+      <div class="album-modal-caption-kicker" id="albumModalCaptionKicker">CHAPTER 01</div>
+      <div class="album-modal-caption-title" id="albumModalCaptionTitle">初見</div>
+      <div class="album-modal-caption-text" id="albumModalCaptionText">是命運的安排。</div>
+    </div>
   </div>
 
   <!-- 3D 拆信開箱層 -->
@@ -4451,7 +4512,7 @@
 
     // 請將此處替換成 Google Apps Script 部署後的正式 Web App /exec 網址。
     // 例如：https://script.google.com/macros/s/AKfy.../exec
-    const TRACKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZg9eQanlGm0cx7ONR3e2l3m1i-HP7MHmXAJiIko_hUST8UdvhHatlgZrDqBpi-22Miw/exec';
+    const TRACKING_ENDPOINT = '請替換成你的_Google_Apps_Script_Web_App_EXEC網址';
     let envelopeOpenTracked = false;
 
     /**
@@ -5212,7 +5273,23 @@
       "https://lh3.googleusercontent.com/d/14cNRHjIeaz0_BShJU2eSK_DhYkDEPfVe",
       "https://lh3.googleusercontent.com/d/19t16eEJXH-5rer3WA8WncDCbXaHytydR"
     ];
+    const albumPhotoCaptions = [
+      { chapter: 'CHAPTER 01', title: '初見', text: '是命運的安排。' },
+      { chapter: 'CHAPTER 02', title: '凝望', text: '是心動的開始。' },
+      { chapter: 'CHAPTER 03', title: '同行', text: '是彼此的選擇。' },
+      { chapter: 'CHAPTER 04', title: '約定', text: '是一生的承諾。' }
+    ];
     let currentAlbumImageIndex = 0;
+
+    function updateAlbumModalCaption() {
+      const caption = albumPhotoCaptions[currentAlbumImageIndex] || {};
+      const kicker = document.getElementById('albumModalCaptionKicker');
+      const title = document.getElementById('albumModalCaptionTitle');
+      const text = document.getElementById('albumModalCaptionText');
+      if (kicker) kicker.textContent = caption.chapter || '';
+      if (title) title.textContent = caption.title || '';
+      if (text) text.textContent = caption.text || '';
+    }
 
     function openAlbumImage(index, event) {
       if (event) { event.preventDefault(); event.stopPropagation(); }
@@ -5225,6 +5302,7 @@
       document.documentElement.classList.add('lock-screen');
       document.body.classList.add('lock-screen');
       updateAlbumModalControls();
+      updateAlbumModalCaption();
     }
 
     function updateAlbumModalControls() {
@@ -5245,6 +5323,7 @@
       targetImg.alt = `婚禮相簿照片 CHAPTER ${String(currentAlbumImageIndex + 1).padStart(2, '0')}`;
       resetImageZoom();
       updateAlbumModalControls();
+      updateAlbumModalCaption();
     }
 
     function closePureImage() {
@@ -7519,112 +7598,4 @@
     transform: none !important;
   }
 }
-
-
-/* ==========================================================
-   FINAL VISUAL POLISH · 健泰 & 雅雲
-   僅統一色彩、陰影、邊框與視覺層次；不修改互動及追蹤邏輯
-   ========================================================== */
-:root {
-  --gold-light: #fbf8f1;
-  --gold-main: #b99558;
-  --gold-dark: #876b42;
-  --gold-border: rgba(185, 149, 88, .28);
-  --bg-dark: #f5f1e9;
-  --card-bg: rgba(255, 254, 250, .985);
-  --paper-bg: #fffdf8;
-  --text-cream: #39332c;
-  --text-muted: #8b7b67;
-}
-
-body {
-  background-color: #f5f1e9 !important;
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(197,160,89,.13) 0%, transparent 54%),
-    radial-gradient(ellipse at 92% 88%, rgba(179,139,63,.065) 0%, transparent 42%),
-    linear-gradient(180deg, #f8f5ef 0%, #f2eee6 100%) !important;
-}
-
-.invitation-card {
-  background: rgba(255,254,250,.985) !important;
-  border: 1px solid rgba(185,149,88,.32) !important;
-  border-radius: 18px !important;
-  box-shadow:
-    0 22px 48px rgba(91,70,39,.095),
-    0 4px 14px rgba(91,70,39,.045),
-    inset 0 1px 0 rgba(255,255,255,.92) !important;
-}
-
-
-.script-title {
-  color: #a98750 !important;
-  letter-spacing: .25px;
-  text-shadow: none !important;
-}
-
-.names-heading {
-  color: #40382f !important;
-  letter-spacing: 3.2px !important;
-}
-
-.names-heading .name-item {
-  color: #896b3e !important;
-}
-
-.corner {
-  color: #b99558 !important;
-  opacity: .48 !important;
-  font-size: 12px !important;
-}
-
-.photo-box {
-  border-radius: 4px !important;
-  border-color: rgba(185,149,88,.28) !important;
-  box-shadow: none !important;
-}
-
-.book-base {
-  background: #f0ece4 !important;
-  box-shadow:
-    0 16px 32px rgba(65,52,35,.12),
-    inset 0 0 0 1px rgba(185,149,88,.28),
-    0 4px 0 #e5dfd4,
-    0 7px 0 #d9d2c6 !important;
-}
-
-/* 酒紅信封保留作為婚禮主視覺的深色焦點，降低陰影厚重感 */
-.envelope-stage {
-  filter:
-    drop-shadow(0 24px 28px rgba(65,30,25,.21))
-    drop-shadow(0 7px 13px rgba(0,0,0,.09)) !important;
-}
-
-.envelope-stage:hover:not(.open) {
-  filter:
-    drop-shadow(0 29px 32px rgba(65,30,25,.24))
-    drop-shadow(0 8px 14px rgba(0,0,0,.10)) !important;
-}
-
-.env-front-pocket {
-  background: linear-gradient(145deg, #78313a 0%, #682832 48%, #55212a 100%) !important;
-  border-color: rgba(89,35,42,.9) !important;
-}
-
-.env-flap {
-  background: linear-gradient(180deg, #843943 0%, #71313a 60%, #5e2730 100%) !important;
-  border-top-color: rgba(224,195,151,.34) !important;
-}
-
-/* 尊重減少動態效果的系統偏好 */
-@media (prefers-reduced-motion: reduce) {
-  .invitation-card,
-  .envelope-stage,
-  .book-base,
-  .cinema-secret-spread {
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
 </style>
