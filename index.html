@@ -4440,13 +4440,42 @@
   </div>
 
   <script>
-    // GitHub Pages 靜態版：改由網址參數讀取賓客姓名與悄悄話。
+    // GitHub Pages 靜態版：直接從網址參數讀取賓客姓名、悄悄話及專屬追蹤 ID。
     // 支援 ?to= / ?name= 與 ?secret_note= / ?groom_note= / ?bride_note=。
     const rawGuestName = '';
     const rawSecretNote = '';
 
     const urlParams = new URLSearchParams(window.location.search);
+    const guestTrackingId = (urlParams.get('gid') || '').trim();
     const serverGuestName = (rawGuestName && rawGuestName.trim() !== '') ? rawGuestName.trim() : (urlParams.get('to') || urlParams.get('name') || '');
+
+    // 請將此處替換成 Google Apps Script 部署後的正式 Web App /exec 網址。
+    // 例如：https://script.google.com/macros/s/AKfy.../exec
+    const TRACKING_ENDPOINT = '請替換成你的_Google_Apps_Script_Web_App_EXEC網址';
+    let envelopeOpenTracked = false;
+
+    /**
+     * 只在使用者第一次點擊信封、信封開始翻開時記錄。
+     * 不在頁面載入時呼叫，因此 Email 安全掃描或預覽不會被當成開啟。
+     * 每次載入頁面只送出一次；重新載入後再次點擊會再累計一次。
+     */
+    function trackEnvelopeOpenedOnce() {
+      if (envelopeOpenTracked || !guestTrackingId) return;
+      envelopeOpenTracked = true;
+
+      if (!TRACKING_ENDPOINT || TRACKING_ENDPOINT.indexOf('請替換') !== -1) {
+        console.warn('尚未設定 Apps Script 追蹤網址，這次開啟不會寫入統計。');
+        return;
+      }
+
+      // Image beacon 不需要讀取跨網域回應，可避開 GitHub Pages 的 CORS 回應限制。
+      const beacon = new Image();
+      beacon.referrerPolicy = 'no-referrer';
+      beacon.src = TRACKING_ENDPOINT
+        + '?action=track&event=envelope_open&gid='
+        + encodeURIComponent(guestTrackingId)
+        + '&_=' + Date.now();
+    }
 
     // Base64 解碼悄悄話。
     // 新版網址格式為 b64:xxxx；舊版未加標記的 Base64 也保留相容。
@@ -5030,6 +5059,7 @@
       const envelope = document.getElementById('envelope');
       const hint = document.getElementById('envelopeHint');
       if (!envelope.classList.contains('open')) {
+        trackEnvelopeOpenedOnce();
         envelope.classList.add('open');
         if (hint) {
           hint.style.opacity = '0';
