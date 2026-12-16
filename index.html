@@ -3939,6 +3939,7 @@
     <button type="button" class="album-modal-arrow album-modal-prev" id="albumModalPrev" aria-label="上一張照片" onclick="changeAlbumImage(-1)">‹</button>
     <button type="button" class="album-modal-arrow album-modal-next" id="albumModalNext" aria-label="下一張照片" onclick="changeAlbumImage(1)">›</button>
     <div class="album-modal-counter" id="albumModalCounter" aria-live="polite"></div>
+    <div class="album-modal-swipe-hint" id="albumModalSwipeHint">左右滑動切換照片</div>
     <div class="modal-viewport" id="modalViewport">
       <img id="modalTargetImg" src="" alt="放大圖片">
     </div>
@@ -4561,7 +4562,7 @@
 
     // 請將此處替換成 Google Apps Script 部署後的正式 Web App /exec 網址。
     // 例如：https://script.google.com/macros/s/AKfy.../exec
-    const TRACKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZg9eQanlGm0cx7ONR3e2l3m1i-HP7MHmXAJiIko_hUST8UdvhHatlgZrDqBpi-22Miw/exec';;
+    const TRACKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZg9eQanlGm0cx7ONR3e2l3m1i-HP7MHmXAJiIko_hUST8UdvhHatlgZrDqBpi-22Miw/exec';
     let envelopeOpenTracked = false;
 
     /**
@@ -7652,4 +7653,75 @@
     transform: none !important;
   }
 }
+
+    /* 相簿放大視窗最終版：照片避開關閉鈕，手機用滑動提示、桌機保留箭頭 */
+    #pureImageModal.album-gallery-open .modal-close-icon {
+      position: absolute !important;
+      top: max(18px, env(safe-area-inset-top, 0px) + 12px) !important;
+      right: max(18px, env(safe-area-inset-right, 0px) + 12px) !important;
+      z-index: 2147483649 !important;
+    }
+    #pureImageModal.album-gallery-open .modal-viewport {
+      inset: 86px 0 238px !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    #pureImageModal.album-gallery-open #modalTargetImg {
+      max-width: 92vw !important;
+      max-height: 72vh !important;
+      max-height: 72dvh !important;
+      object-fit: contain !important;
+    }
+    #pureImageModal.album-gallery-open .album-modal-caption {
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 174px) !important;
+    }
+    #pureImageModal.album-gallery-open .album-modal-counter {
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 126px) !important;
+    }
+    .album-modal-swipe-hint {
+      display: none;
+      position: absolute;
+      z-index: 2147483648;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 78px);
+      text-align: center;
+      color: rgba(225, 213, 190, .62);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      line-height: 1.5;
+      pointer-events: none;
+    }
+    @media (max-width: 600px) {
+      #pureImageModal.album-gallery-open .modal-viewport {
+        inset: 86px 0 238px !important;
+      }
+      #pureImageModal.album-gallery-open #modalTargetImg {
+        max-height: 72vh !important;
+        max-height: 72dvh !important;
+        max-width: 92vw !important;
+      }
+      #pureImageModal.album-gallery-open .album-modal-caption {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 174px) !important;
+      }
+      #pureImageModal.album-gallery-open .album-modal-counter {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 126px) !important;
+      }
+      #pureImageModal.album-gallery-open .album-modal-arrow {
+        display: none !important;
+      }
+      #pureImageModal.album-gallery-open .album-modal-swipe-hint {
+        display: block !important;
+      }
+    }
+    @media (min-width: 601px) {
+      #pureImageModal.album-gallery-open .album-modal-arrow {
+        display: flex !important;
+      }
+      #pureImageModal.album-gallery-open .album-modal-swipe-hint {
+        display: none !important;
+      }
+    }
+
 </style>
