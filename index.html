@@ -7746,4 +7746,13 @@
       }
     }
 
+
+    /* 外層相簿修正：避免雙頁書本邊緣與陰影被 album-section 裁切 */
+    .album-section {
+      overflow: visible !important;
+    }
+    .album-section #snowCanvas {
+      clip-path: inset(0 round 12px);
+    }
+
 </style>
