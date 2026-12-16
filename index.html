@@ -7762,51 +7762,17 @@
     /* 手機版資訊位置：章節與頁碼放入藍色區域，提示放入綠色區域 */
     @media (max-width: 600px) {
       #pureImageModal.album-gallery-open .album-modal-caption {
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 260px) !important;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 190px) !important;
         min-height: 22px !important;
         padding: 2px 2px !important;
       }
       #pureImageModal.album-gallery-open .album-modal-counter {
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 242px) !important;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 166px) !important;
         line-height: 1.2 !important;
         letter-spacing: 1.6px !important;
       }
       #pureImageModal.album-gallery-open .album-modal-swipe-hint {
         bottom: calc(env(safe-area-inset-bottom, 0px) + 177px) !important;
-        line-height: 1.2 !important;
-        letter-spacing: 1.1px !important;
-        font-size: 9px !important;
-      }
-    }
-
-
-    /* 手機版修正：章節文字、頁碼及滑動提示全部放在照片下方，不覆蓋照片 */
-    @media (max-width: 600px) {
-      #pureImageModal.album-gallery-open .modal-viewport {
-        inset: 108px 0 390px !important;
-        overflow: hidden !important;
-      }
-      #pureImageModal.album-gallery-open #modalTargetImg {
-        max-width: 92vw !important;
-        max-height: calc(100dvh - 520px) !important;
-        max-height: calc(100vh - 520px) !important;
-        width: auto !important;
-        height: auto !important;
-        object-fit: contain !important;
-      }
-      #pureImageModal.album-gallery-open .album-modal-caption {
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 300px) !important;
-        min-height: 22px !important;
-        padding: 2px 2px !important;
-        background: none !important;
-      }
-      #pureImageModal.album-gallery-open .album-modal-counter {
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 278px) !important;
-        line-height: 1.2 !important;
-        letter-spacing: 1.6px !important;
-      }
-      #pureImageModal.album-gallery-open .album-modal-swipe-hint {
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 205px) !important;
         line-height: 1.2 !important;
         letter-spacing: 1.1px !important;
         font-size: 9px !important;
